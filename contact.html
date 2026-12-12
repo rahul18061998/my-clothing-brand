@@ -164,6 +164,9 @@
     .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   }
 </style>
+<meta name="theme-color" content="#3E2A1E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 52 52%27%3E%3Cpath d=%27M26 3L46 14.5V36.5L26 48L6 36.5V14.5L26 3Z%27 fill=%27%233E2A1E%27 stroke=%27%23D4AF37%27 stroke-width=%273.5%27/%3E%3Cpath d=%27M16 17V34M36 17V34M16 25.5H36%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./launch.css">
 </head>
 <body>
 
@@ -327,5 +330,6 @@
     menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
   </script>
+<script src="./launch.js"></script>
 </body>
 </html>
