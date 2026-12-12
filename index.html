@@ -236,7 +236,7 @@
 
   /* ---------- Categories Grid ---------- */
   .categories { background: var(--paper); }
-  .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .cat-card { position: relative; height: 460px; overflow: hidden; background: var(--stone); display: block; border-radius: 6px; cursor: pointer; }
   .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
   .cat-card:hover img { transform: scale(1.07); }
@@ -446,6 +446,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a class="nav-scroll" data-target="categories">Shop</a></li>
         <li><a class="nav-scroll" data-target="products">New In</a></li>
+        <li><a href="./shoes.html">Shoes</a></li>
         <li><a href="./about.html">About</a></li>
         <li><a href="./founders.html">Founders</a></li>
         <li><a href="./faq.html">FAQ</a></li>
@@ -588,6 +589,13 @@
             <p>Built for the streets</p>
           </div>
         </div>
+        <a class="cat-card" href="./shoes.html">
+          <img src="https://images.pexels.com/photos/1619652/pexels-photo-1619652.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Shoes" onerror="this.style.display='none'">
+          <div class="cat-content">
+            <span class="display">Shoes</span>
+            <p>Sneakers for every day</p>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -769,6 +777,7 @@
             <li><a class="footer-trigger">Hoodies</a></li>
             <li><a class="footer-trigger">Tees</a></li>
             <li><a class="footer-trigger">Jackets</a></li>
+            <li><a href="./shoes.html">Shoes</a></li>
           </ul>
         </div>
         <div>

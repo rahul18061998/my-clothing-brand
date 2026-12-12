@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoes — HIFUN 3</title>
+<meta name="description" content="Shop the HIFUN 3 shoes collection — sneakers and casual footwear made for everyday comfort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3E2A1E;
+    --paper: #FBF3E7;
+    --stone: #EFE0C7;
+    --line: #D9C2A0;
+    --muted: #8B6F47;
+    --accent: #C1440E;
+    --accent-ink: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(180deg, rgba(139,111,71,0.05) 0px, rgba(139,111,71,0.05) 1px, transparent 1px, transparent 42px),
+      repeating-linear-gradient(90deg, rgba(139,111,71,0.035) 0px, rgba(139,111,71,0.035) 1px, transparent 1px, transparent 220px);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .display { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; line-height: 0.95; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(251, 243, 231, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1240px; margin: 0 auto; padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo-link { display: flex; align-items: center; cursor: pointer; transition: transform 0.2s; }
+  .logo-link:hover { transform: scale(1.02); }
+  .logo-link svg { height: 40px; width: auto; }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 0.92rem; font-weight: 500; color: var(--ink); opacity: 0.75;
+    transition: opacity .2s, color .2s; cursor: pointer; position: relative;
+  }
+  .nav-links a.active { opacity: 1; color: var(--accent); }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+    background: var(--accent); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--accent); }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; transition: 0.3s; }
+
+  @media (max-width: 940px) {
+    .nav-links {
+      position: absolute; top: 100%; left: 0; width: 100%;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height .35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-links.open { max-height: 340px; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: 16px 32px; border-top: 1px solid var(--line); opacity: 1; }
+    .menu-toggle { display: block; }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--ink); color: var(--paper);
+    padding: 13px 24px; font-size: 0.88rem; font-weight: 600;
+    border: none; cursor: pointer; white-space: nowrap;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s; text-align: center;
+    border-radius: 2px;
+  }
+  .btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(193, 68, 14, 0.3); }
+  .btn-accent { background: var(--accent); color: var(--accent-ink); }
+  .btn-accent:hover { background: var(--ink); box-shadow: 0 6px 20px rgba(62, 42, 30, 0.3); }
+
+  /* ---------- Page Banner ---------- */
+  .page-banner {
+    position: relative; height: 280px; background-color: var(--ink); overflow: hidden;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .page-banner img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.35;
+  }
+  .page-banner-content { position: relative; z-index: 2; color: var(--paper); max-width: 700px; padding: 0 24px; }
+  .page-banner-content span.badge {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    padding: 6px 16px; font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; border-radius: 4px;
+  }
+  .page-banner-content h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 10px; }
+  .page-banner-content p { font-size: 1.02rem; color: #E8D4B8; }
+
+  @media (max-width: 880px) { .page-banner { height: 240px; } }
+
+  /* ---------- FAQ Accordion ---------- */
+  .faq-section { padding: 70px 0 90px; }
+  .faq-group { margin-bottom: 44px; }
+  .faq-group:last-child { margin-bottom: 0; }
+  .faq-group-title {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+  }
+  details.faq-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+    margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s;
+  }
+  details.faq-item[open] { border-color: var(--accent); }
+  details.faq-item summary {
+    list-style: none; cursor: pointer; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    font-weight: 600; font-size: 1rem;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary .qmark {
+    flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--stone);
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700;
+    color: var(--accent); transition: transform 0.25s ease, background 0.2s;
+  }
+  details.faq-item[open] summary .qmark { transform: rotate(45deg); background: var(--accent); color: var(--accent-ink); }
+  .faq-answer { padding: 0 24px 22px; color: var(--muted); line-height: 1.75; font-size: 0.96rem; }
+  .faq-answer a { color: var(--accent); font-weight: 600; }
+
+  .faq-cta {
+    background: var(--stone); border: 1px solid var(--line); border-radius: 8px;
+    padding: 34px 30px; text-align: center; margin-top: 50px;
+  }
+  .faq-cta h3 { font-family: 'Anton', sans-serif; letter-spacing: 0.5px; font-size: 1.3rem; margin-bottom: 8px; }
+  .faq-cta p { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+  .faq-cta .btn { width: auto; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--paper); padding: 70px 0 30px; border-top: 1px solid var(--line); }
+  .footer-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 50px; border-bottom: 1px solid var(--line); }
+  .footer-grid h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; letter-spacing: 0.5px; }
+  .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-grid ul a, .footer-grid p { font-size: 0.9rem; color: var(--muted); cursor: pointer; transition: color 0.2s; }
+  .footer-grid ul a:hover { color: var(--ink); }
+  .footer-logo svg { height: 36px; width: auto; margin-bottom: 12px; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; font-size: 0.82rem; color: var(--muted); flex-wrap: wrap; gap: 12px; }
+  .social-row { display: flex; gap: 12px; }
+  .social-row a { width: 38px; height: 38px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+  .social-row a:hover { border-color: var(--ink); background: var(--stone); transform: translateY(-2px); }
+  .social-row svg { width: 16px; height: 16px; stroke: var(--ink); }
+
+  @media (max-width: 780px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+  }
+
+  /* ---------- Shoes Collection ---------- */
+  .shoes-section { padding: 60px 0 90px; }
+  .shoe-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+  .shoe-filter {
+    background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 30px;
+    padding: 9px 22px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all .2s;
+  }
+  .shoe-filter:hover { border-color: var(--accent); color: var(--accent); }
+  .shoe-filter.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .shoe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .shoe { display: block; cursor: pointer; }
+  .shoe[hidden] { display: none; }
+  .shoe-img { aspect-ratio: 4/5; background: var(--stone); overflow: hidden; border-radius: 6px; margin-bottom: 14px; position: relative; }
+  .shoe-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .shoe:hover .shoe-img img { transform: scale(1.06); }
+  .shoe-tag { position: absolute; top: 12px; left: 12px; background: var(--paper); color: var(--ink); font-size: 0.7rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+  .shoe-info { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .shoe-info h4 { font-size: 0.98rem; font-weight: 500; transition: color .2s; }
+  .shoe:hover .shoe-info h4 { color: var(--accent); }
+  .shoe-info .price { font-size: 1rem; font-weight: 700; }
+  @media (max-width: 1000px) { .shoe-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px) { .shoe-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+  /* ---------- Launch popup ---------- */
+  .launch-popup-overlay {
+    position: fixed; inset: 0; background: rgba(17,17,16,0.65); backdrop-filter: blur(6px);
+    z-index: 4000; display: flex; align-items: center; justify-content: center;
+    padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .launch-popup-overlay.active { opacity: 1; pointer-events: auto; }
+  .launch-popup-box {
+    background: var(--paper); width: 100%; max-width: 400px; padding: 40px 32px; border-radius: 10px;
+    text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  }
+  .launch-popup-badge {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    padding: 6px 16px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    border-radius: 4px; margin-bottom: 18px;
+  }
+  .launch-popup-box h3 { font-size: 1.6rem; font-family: 'Anton', sans-serif; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .launch-popup-box p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 26px; }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <a class="logo-link" href="./index.html">
+        <svg viewBox="0 0 220 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 3L46 14.5V36.5L26 48L6 36.5V14.5L26 3Z" stroke="#D4AF37" stroke-width="3.5" fill="#3E2A1E"/>
+          <path d="M16 17V34M36 17V34M16 25.5H36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M30 17H40V25.5H35M35 25.5H40V34H30" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="56" y="37" font-family="'Anton', sans-serif" font-size="34" letter-spacing="2" fill="#3E2A1E">HIFUN</text>
+        </svg>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="./index.html#categories">Shop</a></li>
+        <li><a href="./index.html#products">New In</a></li>
+        <li><a href="./shoes.html" class="active">Shoes</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./founders.html">Founders</a></li>
+        <li><a href="./faq.html">FAQ</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <img src="https://images.pexels.com/photos/1619652/pexels-photo-1619652.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="HIFUN 3 shoes" onerror="this.style.display='none'">
+    <div class="page-banner-content animate-up">
+      <span class="badge">New Collection</span>
+      <h1 class="display">Shoes</h1>
+      <p>Sneakers and casual footwear, made for everyday comfort.</p>
+    </div>
+  </section>
+
+  <!-- Shoes Content -->
+  <section class="shoes-section">
+    <div class="wrap">
+      <div class="shoe-filters" id="shoeFilters">
+        <button class="shoe-filter active" data-filter="all">All</button>
+        <button class="shoe-filter" data-filter="Sneakers">Sneakers</button>
+        <button class="shoe-filter" data-filter="Casual">Casual</button>
+      </div>
+      <div class="shoe-grid" id="shoeGrid">
+        <div class="shoe" data-cat="Sneakers" tabindex="0" role="button" aria-label="Sunset Orange Sneaker, ₹2,299">
+          <div class="shoe-img"><img src="https://images.pexels.com/photos/12740746/pexels-photo-12740746.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Sunset Orange Sneaker" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 500%27%3E%3Crect width=%27400%27 height=%27500%27 fill=%27%23EFE0C7%27/%3E%3Cpath d=%27M70 320c40-10 60-60 90-70l40 30c20 12 60 20 110 28 20 3 30 14 30 30v20H70z%27 fill=%27%23C1440E%27 opacity=%27.35%27/%3E%3C/svg%3E'"><span class="shoe-tag">Sneakers</span></div>
+          <div class="shoe-info"><h4>Sunset Orange Sneaker</h4><span class="price">₹2,299</span></div>
+        </div>
+        <div class="shoe" data-cat="Sneakers" tabindex="0" role="button" aria-label="Cloud White Mesh Sneaker, ₹1,999">
+          <div class="shoe-img"><img src="https://images.pexels.com/photos/1670766/pexels-photo-1670766.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Cloud White Mesh Sneaker" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 500%27%3E%3Crect width=%27400%27 height=%27500%27 fill=%27%23EFE0C7%27/%3E%3Cpath d=%27M70 320c40-10 60-60 90-70l40 30c20 12 60 20 110 28 20 3 30 14 30 30v20H70z%27 fill=%27%23C1440E%27 opacity=%27.35%27/%3E%3C/svg%3E'"><span class="shoe-tag">Sneakers</span></div>
+          <div class="shoe-info"><h4>Cloud White Mesh Sneaker</h4><span class="price">₹1,999</span></div>
+        </div>
+        <div class="shoe" data-cat="Sneakers" tabindex="0" role="button" aria-label="Forest Stripe Sneaker, ₹2,499">
+          <div class="shoe-img"><img src="https://images.pexels.com/photos/1619652/pexels-photo-1619652.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Forest Stripe Sneaker" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 500%27%3E%3Crect width=%27400%27 height=%27500%27 fill=%27%23EFE0C7%27/%3E%3Cpath d=%27M70 320c40-10 60-60 90-70l40 30c20 12 60 20 110 28 20 3 30 14 30 30v20H70z%27 fill=%27%23C1440E%27 opacity=%27.35%27/%3E%3C/svg%3E'"><span class="shoe-tag">Sneakers</span></div>
+          <div class="shoe-info"><h4>Forest Stripe Sneaker</h4><span class="price">₹2,499</span></div>
+        </div>
+        <div class="shoe" data-cat="Sneakers" tabindex="0" role="button" aria-label="Daily Runner, ₹1,899">
+          <div class="shoe-img"><img src="https://burst.shopifycdn.com/photos/athlete-tying-running-shoes.jpg?width=700&format=pjpg&exif=0&iptc=0" alt="Daily Runner" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 500%27%3E%3Crect width=%27400%27 height=%27500%27 fill=%27%23EFE0C7%27/%3E%3Cpath d=%27M70 320c40-10 60-60 90-70l40 30c20 12 60 20 110 28 20 3 30 14 30 30v20H70z%27 fill=%27%23C1440E%27 opacity=%27.35%27/%3E%3C/svg%3E'"><span class="shoe-tag">Sneakers</span></div>
+          <div class="shoe-info"><h4>Daily Runner</h4><span class="price">₹1,899</span></div>
+        </div>
+        <div class="shoe" data-cat="Casual" tabindex="0" role="button" aria-label="Crimson Street Shoe, ₹2,199">
+          <div class="shoe-img"><img src="https://images.pexels.com/photos/10573335/pexels-photo-10573335.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Crimson Street Shoe" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 500%27%3E%3Crect width=%27400%27 height=%27500%27 fill=%27%23EFE0C7%27/%3E%3Cpath d=%27M70 320c40-10 60-60 90-70l40 30c20 12 60 20 110 28 20 3 30 14 30 30v20H70z%27 fill=%27%23C1440E%27 opacity=%27.35%27/%3E%3C/svg%3E'"><span class="shoe-tag">Casual</span></div>
+          <div class="shoe-info"><h4>Crimson Street Shoe</h4><span class="price">₹2,199</span></div>
+        </div>
+        <div class="shoe" data-cat="Casual" tabindex="0" role="button" aria-label="Classic Brown Leather Shoe, ₹2,799">
+          <div class="shoe-img"><img src="https://images.pexels.com/photos/1619655/pexels-photo-1619655.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Classic Brown Leather Shoe" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 500%27%3E%3Crect width=%27400%27 height=%27500%27 fill=%27%23EFE0C7%27/%3E%3Cpath d=%27M70 320c40-10 60-60 90-70l40 30c20 12 60 20 110 28 20 3 30 14 30 30v20H70z%27 fill=%27%23C1440E%27 opacity=%27.35%27/%3E%3C/svg%3E'"><span class="shoe-tag">Casual</span></div>
+          <div class="shoe-info"><h4>Classic Brown Leather Shoe</h4><span class="price">₹2,799</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="launch-popup-overlay" id="launchPopupOverlay">
+    <div class="launch-popup-box">
+      <span class="launch-popup-badge">Coming Soon</span>
+      <h3 class="display">Launching Soon</h3>
+      <p>Jald hi HIFUN 3 naam ke brand ki shoes aayengi. Abhi kaam chal raha hai aur jald hi product website par available ho jayega.</p>
+      <button class="btn btn-accent" id="launchPopupClose">Okay, Got It</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <svg viewBox="0 0 220 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 3L46 14.5V36.5L26 48L6 36.5V14.5L26 3Z" stroke="#D4AF37" stroke-width="3.5" fill="#3E2A1E"/>
+              <path d="M16 17V34M36 17V34M16 25.5H36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 17H40V25.5H35M35 25.5H40V34H30" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="56" y="37" font-family="'Anton', sans-serif" font-size="34" letter-spacing="2" fill="#3E2A1E">HIFUN</text>
+            </svg>
+          </div>
+          <p>Contemporary streetwear, made for everyday comfort. Wear your joy.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="./index.html#products">All products</a></li>
+            <li><a href="./index.html#products">Hoodies</a></li>
+            <li><a href="./index.html#products">Tees</a></li>
+            <li><a href="./index.html#products">Jackets</a></li>
+            <li><a href="./shoes.html">Shoes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="./about.html">About us</a></li>
+            <li><a href="./founders.html">Founders</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <ul>
+            <li><p>support@hifun3.com</p></li>
+            <li><p>Mon–Sat, 10 AM – 7 PM</p></li>
+          </ul>
+          <div class="social-row" style="margin-top:16px;">
+            <a aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 21l1.4-4.2A9 9 0 1 1 8 20.6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HIFUN 3. All rights reserved.</p>
+        <p>Made in India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const filters = document.querySelectorAll('.shoe-filter');
+    const shoes = document.querySelectorAll('.shoe');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      shoes.forEach(sh => { sh.hidden = !(f === 'all' || sh.dataset.cat === f); });
+    }));
+
+    const overlay = document.getElementById('launchPopupOverlay');
+    const showPopup = () => overlay.classList.add('active');
+    const hidePopup = () => overlay.classList.remove('active');
+    shoes.forEach(sh => {
+      sh.addEventListener('click', showPopup);
+      sh.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPopup(); } });
+    });
+    document.getElementById('launchPopupClose').addEventListener('click', hidePopup);
+    overlay.addEventListener('click', e => { if (e.target === overlay) hidePopup(); });
+  </script>
+</body>
+</html>
