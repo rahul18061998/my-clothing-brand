@@ -6,9 +6,8 @@
   font-size: 0.78rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase;
   height: 36px; display: flex; align-items: center;
 }
-.hf-track { display: flex; gap: 56px; white-space: nowrap; padding-left: 56px; animation: hfMarquee 28s linear infinite; }
+.hf-track { display: flex; gap: 56px; white-space: nowrap; padding-left: 56px; animation: hfMarquee 28s linear infinite; will-change: transform; }
 .hf-track span::before { content: "\2726"; color: #D4AF37; margin-right: 14px; }
-.hf-bar:hover .hf-track { animation-play-state: paused; }
 @keyframes hfMarquee { to { transform: translateX(-50%); } }
 
 /* ---------- Intro splash ---------- */
